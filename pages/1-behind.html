@@ -25,6 +25,11 @@ section.s h2{margin-bottom:44px}
 
 :root{--cb:#10301f;--cf:#f2f7ef;--ca:#d8f36a;--cat:#10301f}
 .ui header,.ui footer,.ui nav .on{color:var(--ink,#10301f)}.ui nav .on{color:#fff;background:var(--ink,#10301f);border-color:var(--ink,#10301f)}
+.par{transform:translate(calc(var(--mx,0)*var(--d)*1px),calc(var(--my,0)*var(--d)*1px));transition:transform .5s ease-out}
+.fly{animation:fly 1s cubic-bezier(.2,1.25,.35,1) both}@keyframes fly{from{transform:translate(var(--fx),var(--fy)) scale(.15) rotate(-120deg);opacity:0}}
+.bob{animation:bob 4s ease-in-out infinite alternate}@keyframes bob{to{transform:translate(0,-14px) rotate(9deg)}}
+.bob image{filter:drop-shadow(0 12px 9px #0003)}
+.art{stroke-dasharray:2400;animation:art 1.6s ease-out both}g.art path{stroke-dasharray:500;animation:art 1.6s ease-out both}@keyframes art{from{stroke-dashoffset:2400}}
 .take{display:block;width:max-content;pointer-events:auto;background:var(--ink,#10301f);color:#fff;padding:12px 26px;border-radius:30px;font-weight:800;margin:6px 0}
 h2{font:900 clamp(52px,10vw,150px)/.95 Rubik,sans-serif;text-transform:uppercase}
 .menu{background:#10301f;color:#cdeed9}
@@ -50,6 +55,37 @@ const io=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&x.target.cla
 <script>
 const S=[['Фильтр','КОФЕ',0,180,'#10301f'],['Матча','МАТЧА',-35,260,'#27360d'],['Лаванда','ЛАВАНДА',110,270,'#2a1c55'],['Малина','МАЛИНА',-160,250,'#4d1228']],v=document.getElementById('v'),nav=document.querySelector('nav');
 let cur=0;
+// Своя чашка и своё окружение для каждого вкуса
+const FX='../flavors/cut/';
+let seed=1;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const im=(n,cx,cy,size,rot=0)=>`<image href="${FX}${n}.png" x="${cx-size/2}" y="${cy-size/2}" width="${size}" height="${size}" transform="rotate(${rot} ${cx} ${cy})"/>`;
+// поверхность напитка, в координатах фото кружки
+function surf(x,y,w){seed=5+cur*31;const cx=687,cy=768,R=264;let h='';
+ const liquid=(a,b)=>`<radialGradient id="lq" cx=".55" cy=".55" r=".62"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient><ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${R-2}" fill="url(#lq)"/>`;
+ const bubbles=(c,n)=>{let t='';for(let i=0;i<n;i++){const a=rnd()*6.28,r=R*(.72+rnd()*.24);t+=`<circle cx="${cx+Math.cos(a)*r}" cy="${cy+Math.sin(a)*r}" r="${2+rnd()*7}" fill="${c}" opacity="${.3+rnd()*.5}"/>`}return t};
+ if(cur==0){h+=`<radialGradient id="cr"><stop offset=".72" stop-color="#8a5326" stop-opacity="0"/><stop offset=".94" stop-color="#a8682f" stop-opacity=".85"/><stop offset="1" stop-color="#c08a4c"/></radialGradient><ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${R-2}" fill="url(#cr)"/>`+bubbles('#e0b579',46)}
+ if(cur==1){h+=liquid('#b7c95e','#6f8b2a')+bubbles('#e4eeb0',34);
+  h+=`<g fill="none" stroke="#f7f6da" stroke-linecap="round" class="art">`+[0,1,2,3,4].map(i=>`<path stroke-width="${24-i*3}" d="M${cx-150+i*24} ${cy-60+i*52}Q${cx} ${cy+40+i*46} ${cx+150-i*24} ${cy-60+i*52}"/>`).join('')+`<path stroke-width="10" d="M${cx} ${cy-90}V${cy+215}"/></g><path fill="#f7f6da" d="M${cx} ${cy-92}c-30-56-110-38-96 14 10 38 64 56 96 84 32-28 86-46 96-84 14-52-66-70-96-14z"/>`;
+  for(let i=0;i<260;i++){const a=rnd()*6.28,r=R*Math.sqrt(rnd())*.95;h+=`<circle cx="${cx+80+Math.cos(a)*r*.6}" cy="${cy-70+Math.sin(a)*r*.55}" r="${1+rnd()*3}" fill="#55701b" opacity=".65"/>`}}
+ if(cur==2){h+=liquid('#e6d8f6','#a488cf');let d=`M${cx} ${cy}`;for(let t=0;t<13;t+=.2){const r=t*17;d+=`L${cx+Math.cos(t)*r} ${cy+Math.sin(t)*r}`}
+  h+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".75" class="art"/>`+bubbles('#fff',40);
+  h+=im('petal3',cx-60,cy-40,170,-35)+im('petal2',cx+55,cy+5,140,48)+im('petal0',cx-10,cy+80,120,12)}
+ if(cur==3){h+=liquid('#f9c4d2','#d9577a')+bubbles('#fff0f4',50);
+  h+=`<path fill="#fff4f6" opacity=".9" d="M${cx} ${cy+150}C${cx-210} ${cy+20} ${cx-150} ${cy-150} ${cx} ${cy-60}C${cx+150} ${cy-150} ${cx+210} ${cy+20} ${cx} ${cy+150}Z"/>`;
+  h+=im('rasp0',cx+10,cy+5,150,20);for(let i=0;i<22;i++){const a=3.5+rnd()*2.6,r=R*(.42+rnd()*.46);h+=im('rasp'+(2+i%10),cx+Math.cos(a)*r,cy-Math.sin(a)*r,34+rnd()*46,rnd()*360)}}
+ h+=`<radialGradient id="sh" cx=".62" cy=".64" r=".62"><stop offset=".74" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient><ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${R-2}" fill="url(#sh)"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${w/1920})">${h}</g>`}
+// то, что разлетается вокруг чашки
+function around(x,y,w,W,H,m){seed=101+cur*977;const cx=x+671*w/1920,cy=y+737*w/1920,R=311*w/1920,k=m?.52:1,limit=H*(m?.69:.82);
+ const set=[{n:['bean0','bean1','bean2','bean3','bean4','bean5'],c:26,s:[52,104]},
+  {n:['matcha0','matcha1','matcha2','matcha3','matcha4','matcha5','matcha6'],c:17,s:[80,230]},
+  {n:['petal0','petal1','petal2','petal3','petal4','petal5'],c:30,s:[46,118]},
+  {n:['rasp2','rasp3','rasp4','rasp5','rasp6','rasp7','rasp8','rasp9','rasp10','rasp11'],c:30,s:[30,88],big:['rasp0','rasp1','rasp0','rasp1']}][cur];
+ const list=[];(set.big||[]).forEach(n=>list.push([n,150+rnd()*50]));for(let i=0;i<set.c;i++)list.push([set.n[i%set.n.length],set.s[0]+rnd()*(set.s[1]-set.s[0])]);
+ const placed=[];return list.map(([n,size],i)=>{size*=k;let px,py,t=0;do{const a=rnd()*6.283,d=R*(1.3+rnd()*(m?1.2:2.4));px=cx+Math.cos(a)*d*(m?1:1.25);py=cy+Math.sin(a)*d*(m?1.1:.85);t++}while(t<60&&(px<size/3||px>W-size/3||py<H*.1||py>limit||placed.some(p=>Math.hypot(p[0]-px,p[1]-py)<(p[2]+size)*.42)));
+  if(t>=60)return'';placed.push([px,py,size]);const depth=(.3+size/(k*200)).toFixed(2),rot=rnd()*360|0;
+  return `<g class="par" style="--d:${depth}"><g class="fly" style="--fx:${(cx-px)|0}px;--fy:${(cy-py)|0}px;animation-delay:${i*22}ms;transform-origin:${px}px ${py}px"><g class="bob" style="animation-duration:${(3+rnd()*3).toFixed(1)}s;animation-delay:-${(rnd()*4).toFixed(1)}s;transform-origin:${px}px ${py}px">${im(n,px,py,size,rot)}</g></g></g>`}).join('')}
+addEventListener('pointermove',e=>{const s=document.getElementById('v').style;s.setProperty('--mx',((innerWidth/2-e.clientX)/28).toFixed(1));s.setProperty('--my',((innerHeight/2-e.clientY)/28).toFixed(1))});
 function draw(){const m=innerWidth<700,W=m?390:1440,H=m?844:900,w=m?620:1200,x=m?-22:300,y=m?215:9,word=S[cur][1];
 const rows=m?[200,310,420,530]:[395,690],fs=m?120:300;
 const t=rows.map((r,i)=>`<text x="${i%2?W-(m?12:24):(m?12:24)}" y="${r}" text-anchor="${i%2?'end':'start'}" font-size="${fs}" textLength="${W-(m?24:48)}" lengthAdjust="spacingAndGlyphs">${word}</text>`).join('');
@@ -57,7 +93,7 @@ const img=`x="${x}" y="${y}" width="${w}" height="${w*4/3}" href="../mug.jpg"`;
 v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.setAttribute('preserveAspectRatio','xMidYMid slice');
 v.innerHTML=`<defs><radialGradient id="f"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="m" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#f)"/></mask>
 <clipPath id="c"><ellipse transform="translate(${x} ${y}) scale(${w/1920})" cx="671" cy="737" rx="311" ry="320"/><path transform="translate(${x} ${y}) scale(${w/1920})" d="M382 874C300 910 200 960 214 1010C225 1060 260 1085 301 1076C360 1062 440 1030 510 990L450 880Z"/><path transform="translate(${x} ${y}) scale(${w/1920})" d="M520 990L648 1085Q720 1122 795 1092L920 975L960 850Z"/></clipPath></defs>
-<g style="filter:hue-rotate(${S[cur][2]}deg)"><rect width="${W}" height="${H}" fill="#a6d1b5"/><image ${img} mask="url(#m)"/></g><g fill="${S[cur][4]}" style="mix-blend-mode:multiply">${t}</g><image ${img} clip-path="url(#c)"/>`;
+<g style="filter:hue-rotate(${S[cur][2]}deg)"><rect width="${W}" height="${H}" fill="#a6d1b5"/><image ${img} mask="url(#m)"/></g><g fill="${S[cur][4]}" style="mix-blend-mode:multiply">${t}</g><image ${img} clip-path="url(#c)"/>`+surf(x,y,w)+around(x,y,w,W,H,m);
 document.body.style.setProperty('--ink',S[cur][4]);document.querySelector('.price').textContent=S[cur][0]+' · '+S[cur][3]+' ₽';
 nav.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i==cur))}
 nav.innerHTML=S.map(s=>`<button>${s[0]}</button>`).join('');nav.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cur=i;draw()});draw();document.querySelector('.take').onclick=()=>add(S[cur][0],S[cur][3]);let lw=innerWidth;onresize=()=>{if(innerWidth!==lw){lw=innerWidth;draw()}};document.fonts.ready.then(draw)
