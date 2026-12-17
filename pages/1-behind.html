@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>За буквами — демо кофейни</title><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&family=Manrope:wght@600;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}body{overflow-x:hidden}
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>За буквами — демо кофейни</title><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&family=Manrope:wght@600;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}body{overflow-x:hidden}
 body{background:#a6d1b5;color:#10301f;font:600 15px/1.4 Manrope,sans-serif}
 main{height:100vh;min-height:660px;position:relative;overflow:hidden}
 .bg{position:absolute;inset:0;transition:filter .7s}svg{width:100%;height:100%;display:block}
@@ -9,7 +9,7 @@ header b{font-size:22px;font-weight:800;letter-spacing:.2em}
 nav{display:flex;gap:8px;pointer-events:auto}nav button{padding:11px 18px;border-radius:30px;border:2px solid currentColor;font-weight:800}nav .on{background:#10301f;border-color:#10301f;color:#fff}
 .price{font:900 40px Rubik}small{font-size:11px}
 @media(max-width:700px){.ui{padding:16px}header span{display:none}footer{flex-direction:column;align-items:flex-start}nav{flex-wrap:wrap}.price{font-size:30px}}
-
+footer>nav{flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}footer>nav::-webkit-scrollbar{display:none}footer>nav button{flex:none;white-space:nowrap}@media(max-width:700px){footer>nav{flex:none;width:calc(100vw - 32px)}}
 html{scroll-behavior:smooth}
 section.s{padding:110px 56px;position:relative}
 section.s h2{margin-bottom:44px}
@@ -48,21 +48,28 @@ document.getElementById('co').onclick=e=>e.target.textContent='Это демо: 
 const io=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&x.target.classList.add('in')));document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>
 <script>
-const S=[['Фильтр','КОФЕ',0,180,'#10301f'],['Матча','МАТЧА',-35,260,'#27360d'],['Лаванда','ЛАВАНДА',110,270,'#2a1c55'],['Малина','МАЛИНА',-160,250,'#4d1228']],v=document.getElementById('v'),nav=document.querySelector('nav');
+const S=[['Фильтр','КОФЕ',0,180,'#10301f'],['Матча','МАТЧА',-35,260,'#27360d'],['Лаванда','ЛАВАНДА',110,270,'#2a1c55'],['Малина','МАЛИНА',-160,250,'#4d1228'],['Капучино','КАПУЧИНО',0,220,'#3f2410'],['Флэт уайт','ФЛЭТ',0,230,'#37200f'],['Мокка','МОККА',0,280,'#3d1a10'],['Какао','КАКАО',0,240,'#4a1d12'],['Айс-латте','АЙС',0,270,'#12303f'],['Раф карамель','РАФ',0,290,'#432300']],v=document.getElementById('v'),nav=document.querySelector('nav');
 let cur=0;
-function draw(){const m=innerWidth<700,W=m?390:1440,H=m?844:900,w=m?620:1200,x=m?-22:300,y=m?215:9,word=S[cur][1];
-const rows=m?[200,310,420,530]:[395,690],fs=m?120:300;
+function draw(){const m=innerWidth<700,mn=document.querySelector('main'),W=m?390:1440,k0=mn.clientWidth/W,H=mn.clientHeight/k0,word=S[cur][1];
+const top=(m?64:76)/k0,bot=H-(document.querySelector('footer').offsetHeight+(m?28:36))/k0,A=bot-top,n=m?3:2,step=m?.92:.98,fs=Math.min(m?120:300,A/(.9+(n-1)*step)),block=(.87+(n-1)*step)*fs,y0=top+(A-block)/2+.72*fs;
+const w=Math.min(m?620:1200,A*(m?1.9:2.2)),x=W/2-671*w/1920,y=top+A/2+(m?.12*A:0)-737*w/1920;
+const rows=Array.from({length:n},(_,i)=>y0+i*step*fs);
 const t=rows.map((r,i)=>`<text x="${i%2?W-(m?12:24):(m?12:24)}" y="${r}" text-anchor="${i%2?'end':'start'}" font-size="${fs}" textLength="${W-(m?24:48)}" lengthAdjust="spacingAndGlyphs">${word}</text>`).join('');
 const img=`x="${x}" y="${y}" width="${w}" height="${w*4/3}" href="../mug.jpg"`;
 v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.setAttribute('preserveAspectRatio','xMidYMid slice');
 v.innerHTML=`<defs><radialGradient id="f"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="m" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#f)"/></mask>
 <clipPath id="c"><ellipse transform="translate(${x} ${y}) scale(${w/1920})" cx="671" cy="737" rx="311" ry="320"/><path transform="translate(${x} ${y}) scale(${w/1920})" d="M382 874C300 910 200 960 214 1010C225 1060 260 1085 301 1076C360 1062 440 1030 510 990L450 880Z"/><path transform="translate(${x} ${y}) scale(${w/1920})" d="M520 990L648 1085Q720 1122 795 1092L920 975L960 850Z"/></clipPath></defs>
 <g style="filter:hue-rotate(${S[cur][2]}deg)"><rect width="${W}" height="${H}" fill="#a6d1b5"/><image ${img} mask="url(#m)"/></g><g fill="${S[cur][4]}" style="mix-blend-mode:multiply">${t}</g><image ${img} clip-path="url(#c)"/>`;
-const D={1:['matcha-top',500,500,478,1.35],2:['lavender-top',494,511,278],3:['raspberry-top',500,500,425]}[cur];
-if(D){const k=264/D[3];v.innerHTML+=`<defs><clipPath id="lc"><ellipse cx="687" cy="768" rx="264" ry="262"/></clipPath><radialGradient id="sh" cx=".6" cy=".62" r=".62"><stop offset=".72" stop-color="#1c0d05" stop-opacity="0"/><stop offset="1" stop-color="#1c0d05" stop-opacity=".5"/></radialGradient></defs>
-<g transform="translate(${x} ${y}) scale(${w/1920})"><image href="../photos/${D[0]}.jpg" x="${687-D[1]*k}" y="${768-D[2]*k}" width="${1000*k}" height="${1000*k}" clip-path="url(#lc)" style="filter:brightness(${D[4]||.93})"/><ellipse cx="687" cy="768" rx="264" ry="262" fill="url(#sh)"/></g>`}
-document.querySelector('small').textContent='Демо: кофейня вымышленная. Фото: Crawford Jolly / Unsplash'+(D?', Pexels':'');
+const px=x+671*w/1920,py=y+737*w/1920,r=311*w/1920*1.14,k=r/458;
+const L=[['../photos/coffee-top.jpg',500,500,474,1000,1000,1.08],['../photos/matcha-top.jpg',500,500,478,1000,1000,1.7],['../photos/lavender-top.jpg',494,511,278,1000,1000,.95],null,['../photos/cappuccino-top.jpg',500,500,462,1000,1000,1],['../photos/flatwhite-top.jpg',500,500,462,1000,1000,1],['../photos/mocha-top.jpg',500,500,462,1000,1000,1],['../photos/cocoa-top.jpg',500,500,462,1000,1000,1],['../photos/icelatte-top.jpg',500,500,462,1000,1000,1],['../photos/raf-top.jpg',500,500,462,1000,1000,1]][cur];
+let liq='';if(L){const z=425/L[3];liq=`<g clip-path="url(#lc)"><image href="${L[0]}" x="${500-L[1]*z}" y="${500-L[2]*z}" width="${L[4]*z}" height="${L[5]*z}" style="filter:brightness(${L[6]})"/>${cur==2?'<circle cx="500" cy="500" r="425" fill="#b7a0e6" opacity=".7" style="mix-blend-mode:multiply"/>':''}<circle cx="500" cy="500" r="425" fill="url(#sh)"/></g>`}
+v.innerHTML=`<defs><clipPath id="rc"><circle cx="500" cy="500" r="458"/></clipPath><clipPath id="lc"><circle cx="500" cy="500" r="425"/></clipPath><radialGradient id="sh" cx=".57" cy=".59" r=".6"><stop offset=".78" stop-color="#1c0d05" stop-opacity="0"/><stop offset="1" stop-color="#1c0d05" stop-opacity=".42"/></radialGradient><filter id="bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${r*.11}"/></filter></defs>
+<rect width="${W}" height="${H}" fill="${['#a6d1b5','#bcd3a2','#c6bbe8','#e9bac8','#e3c9a8','#d9b38c','#cfa792','#e6b7a0','#b9d4e0','#e8c38f'][cur]}"/><g fill="${S[cur][4]}">${t}</g>
+<circle cx="${px+r*.24}" cy="${py+r*.3}" r="${r*.98}" fill="${S[cur][4]}" opacity=".45" filter="url(#bl)"/>
+<g transform="translate(${px-500*k} ${py-500*k}) scale(${k})"><image href="../photos/raspberry-top.jpg" width="1000" height="1000" clip-path="url(#rc)" style="filter:${cur==3?'none':'saturate(.15) brightness(1.04)'}"/>${liq}</g>`;
+requestAnimationFrame(()=>{const o=nav.querySelectorAll('button')[cur],a=o.getBoundingClientRect(),b=nav.getBoundingClientRect();nav.scrollLeft+=a.left-b.left-(b.width-a.width)/2});
+document.querySelector('small').textContent='Демо-кофейня. '+(cur<4?'Фото: Pexels':'Напиток создан ИИ');
 document.body.style.setProperty('--ink',S[cur][4]);document.querySelector('.price').textContent=S[cur][0]+' · '+S[cur][3]+' ₽';
 nav.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i==cur))}
-nav.innerHTML=S.map(s=>`<button>${s[0]}</button>`).join('');nav.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cur=i;draw()});draw();document.querySelector('.take').onclick=()=>add(S[cur][0],S[cur][3]);let lw=innerWidth;onresize=()=>{if(innerWidth!==lw){lw=innerWidth;draw()}};document.fonts.ready.then(draw)
+nav.innerHTML=S.map(s=>`<button>${s[0]}</button>`).join('');nav.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cur=i;draw()});draw();document.querySelector('.take').onclick=()=>add(S[cur][0],S[cur][3]);onresize=draw;document.fonts.ready.then(draw)
 </script></html>
