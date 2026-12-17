@@ -1,0 +1,64 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Наклейки — демо кофейни</title><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@600;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}body{overflow-x:hidden}
+body{background:#c99d6b;color:#1d1a17;font:600 16px/1.4 'Golos Text',sans-serif;touch-action:pan-y}
+body:before{content:"";position:fixed;inset:0;opacity:.45;mix-blend-mode:multiply;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.55' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .8 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{height:100vh;min-height:680px;position:relative;overflow:hidden}
+h1{position:absolute;left:0;right:0;top:50%;transform:translateY(-56%);text-align:center;font:clamp(56px,11vw,176px)/.98 'Dela Gothic One'}
+header{display:flex;justify-content:space-between;padding:22px 36px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;position:relative}
+.k{position:absolute;display:grid;text-align:center;cursor:grab;user-select:none;touch-action:none;filter:drop-shadow(0 6px 8px #3b220c66);transition:scale .2s,filter .2s;animation:pop .5s both cubic-bezier(.3,2,.4,1)}
+.k:active{cursor:grabbing;scale:1.1;filter:drop-shadow(0 20px 18px #3b220c55)}
+.k i{font-style:normal;display:grid;place-content:center;border:6px solid #fff9ee;width:100%;height:100%;font:var(--fs,20px)/1.1 'Dela Gothic One';padding:8px}
+@keyframes pop{from{opacity:0;scale:1.8}}
+.o i{border-radius:50%}.p i{border-radius:100px}.t i{border-radius:18px}
+.star i{border:0;clip-path:polygon(50% 0,61% 15%,79% 9%,81% 28%,100% 35%,89% 50%,100% 65%,81% 72%,79% 91%,61% 85%,50% 100%,39% 85%,21% 91%,19% 72%,0 65%,11% 50%,0 35%,19% 28%,21% 9%,39% 15%)}
+footer{position:absolute;left:0;right:0;bottom:0;padding:16px 36px;background:#1d1a17;color:#fff9ee;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer button{background:#e8431f;color:#fff;padding:13px 24px;border-radius:40px;font-weight:800}small{font-size:11px;opacity:.7}
+@media(max-width:700px){header{padding:16px;font-size:11px}footer{padding:14px 16px}.k{zoom:.68}h1{font-size:19vw}}
+
+html{scroll-behavior:smooth}
+section.s{padding:110px 56px;position:relative}
+section.s h2{margin-bottom:44px}
+.rv{opacity:0;transform:translateY(34px);transition:.7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+#cart{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:50;width:min(720px,calc(100% - 24px));display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-radius:18px;background:var(--cb);color:var(--cf);box-shadow:0 18px 50px #0007;font-weight:700;transition:transform .45s cubic-bezier(.3,1.4,.4,1),visibility .45s}
+#cart.off{transform:translateY(160%);visibility:hidden}
+#cart b{font-size:20px;margin-right:auto}#cart small{display:block;font-size:12px;opacity:.7;font-weight:500}
+#cart select{font:inherit;padding:10px;border-radius:10px;border:0;background:#fff;color:#111}
+#cart button{background:var(--ca);color:var(--cat);padding:12px 20px;border-radius:12px;font-weight:800}
+.end{padding:70px 56px 150px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.end h3{margin-bottom:8px}.end p{opacity:.8}
+@media(max-width:800px){section.s{padding:70px 18px}.end{grid-template-columns:1fr;padding:50px 18px 180px}}
+
+:root{--cb:#1d1a17;--cf:#fff9ee;--ca:#e8431f;--cat:#fff}
+body{touch-action:auto}main>footer a{background:#e8431f;color:#fff;padding:13px 24px;border-radius:40px;font-weight:800;text-decoration:none}
+h2{font:clamp(40px,7.4vw,108px)/1.02 'Dela Gothic One',sans-serif}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.tag{rotate:var(--r);filter:drop-shadow(0 8px 10px #3b220c55);text-align:left;transition:opacity .6s,transform .6s,rotate .25s,scale .25s}
+.tag span{display:flex;flex-direction:column;justify-content:space-between;min-height:250px;padding:24px;background:var(--c);color:var(--t);border:8px solid #fff9ee;border-radius:26px}
+.tag b{font:26px/1.15 'Dela Gothic One'}.tag small{font-size:15px;opacity:.85;margin-top:8px}.tag em{font:34px 'Dela Gothic One';font-style:normal;margin-top:20px}
+.tag:hover{rotate:0deg;scale:1.05}.tag.ok{scale:.94}
+.how{background:#1d1a17;color:#fff9ee}.tix{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tix div{background:#ffd02b;color:#1d1a17;padding:30px;border-radius:18px;-webkit-mask:radial-gradient(circle 18px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 18px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.tix span{display:block;font:80px/1 'Dela Gothic One';border-bottom:3px dashed;padding-bottom:14px;margin-bottom:16px}.tix h3{font:22px 'Dela Gothic One'}
+.tape{background:#e8431f;color:#fff9ee;font:34px/76px 'Dela Gothic One';white-space:nowrap;overflow:hidden;rotate:-1.5deg;margin:14px -20px -20px}.tape i{font-style:normal;display:inline-block;animation:run 26s linear infinite}@keyframes run{to{transform:translateX(-50%)}}
+.end{border-top:3px solid #1d1a17;position:relative}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr;gap:14px}.tag span{min-height:200px;padding:14px}.tag b{font-size:17px}.tag em{font-size:24px}.tix{grid-template-columns:1fr}}
+</style>
+<main><header><span>Наклейки</span><span>8:00–20:00</span></header><h1>СВОЙ<br>КОФЕ<br>С СОБОЙ</h1>
+<footer><div><div id="s">Нажмите на напиток-наклейку</div><small>Наклейки можно перетаскивать. Демо: кофейня вымышленная</small></div><a href="#menu">Всё меню ↓</a></footer></main><div class="tape" aria-hidden="true"><i>свежая обжарка ✦ без очереди ✦ булки из печи ✦ свежая обжарка ✦ без очереди ✦ булки из печи ✦ свежая обжарка ✦ без очереди ✦ булки из печи ✦ свежая обжарка ✦ без очереди ✦ булки из печи ✦ свежая обжарка ✦ без очереди ✦ булки из печи ✦ свежая обжарка ✦ без очереди ✦ булки из печи ✦ свежая обжарка ✦ без очереди ✦ булки из печи ✦ свежая обжарка ✦ без очереди ✦ булки из печи ✦ </i></div><section class="s" id="menu"><h2 class="rv">Клейте в заказ</h2><div class="grid"><button class="rv tag" data-add="Эспрессо" data-p="150" style="--c:#e8431f;--r:-3deg;--t:#fff9ee"><span><b>Эспрессо</b><small>Короткий и яркий</small><em>150 ₽</em></span></button><button class="rv tag" data-add="Фильтр" data-p="180" style="--c:#1f6b47;--r:2deg;--t:#fff9ee"><span><b>Фильтр</b><small>Большая чашка без спешки</small><em>180 ₽</em></span></button><button class="rv tag" data-add="Капучино" data-p="220" style="--c:#2440c9;--r:-1.5deg;--t:#fff9ee"><span><b>Капучино</b><small>Плотная пенка, двойной эспрессо</small><em>220 ₽</em></span></button><button class="rv tag" data-add="Раф" data-p="260" style="--c:#f2a9b8;--r:3deg;--t:#1d1a17"><span><b>Раф</b><small>Сливки и ваниль</small><em>260 ₽</em></span></button><button class="rv tag" data-add="Матча латте" data-p="260" style="--c:#8aa03a;--r:1.5deg;--t:#fff9ee"><span><b>Матча латте</b><small>Мягкая и травяная</small><em>260 ₽</em></span></button><button class="rv tag" data-add="Колд брю" data-p="240" style="--c:#1d1a17;--r:-2.5deg;--t:#fff9ee"><span><b>Колд брю</b><small>Настаивали всю ночь</small><em>240 ₽</em></span></button><button class="rv tag" data-add="Булка с корицей" data-p="160" style="--c:#ffd02b;--r:2.5deg;--t:#1d1a17"><span><b>Булка с корицей</b><small>Из печи к открытию</small><em>160 ₽</em></span></button><button class="rv tag" data-add="Сырник" data-p="190" style="--c:#fff9ee;--r:-1deg;--t:#1d1a17"><span><b>Сырник</b><small>Со сметаной</small><em>190 ₽</em></span></button></div></section><section class="s how"><h2 class="rv">Как это работает</h2><div class="tix"><div class="rv"><span>1</span><h3>Выберите</h3><p>Напиток и что-нибудь к нему</p></div><div class="rv"><span>2</span><h3>Назначьте время</h3><p>Через 10, 20 или 40 минут</p></div><div class="rv"><span>3</span><h3>Заберите</h3><p>Без очереди, уже горячее</p></div></div></section><footer class="end"><div><h3>Наклейки</h3><p>Демо-страница: кофейня, цены и адрес вымышленные.</p></div><div><h3>Где и когда</h3><p>Улица Примерная, 1<br>Ежедневно 8:00–20:00</p></div><div><h3>Фото</h3><p>без фото, только типографика</p></div></footer><div id="cart" class="off" role="status"><b><span id="cs"></span><small id="cl"></small></b><select aria-label="Когда заберёте"><option>через 10 минут</option><option>через 20 минут</option><option>через 40 минут</option></select><button id="cx" aria-label="Очистить заказ">✕</button><button id="co">Заказать</button></div>
+<script>
+const items=[];function add(n,p){items.push([n,p]);paint()}
+function paint(){const c=document.getElementById('cart');c.classList.toggle('off',!items.length);document.getElementById('cs').textContent=items.reduce((a,i)=>a+i[1],0)+' ₽';document.getElementById('cl').textContent=items.map(i=>i[0]).join(', ').slice(-70);document.getElementById('co').textContent='Заказать'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){add(b.dataset.add,+b.dataset.p);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),600)}});
+document.getElementById('cx').onclick=()=>{items.length=0;paint()};
+document.getElementById('co').onclick=e=>e.target.textContent='Это демо: не отправлено';
+const io=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&x.target.classList.add('in')));document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+<script>
+const K=[['o','Капу-<br>чино<br>220',9,14,170,-12,'#e8431f','#fff',220],['p','Раф 260',68,12,190,8,'#2440c9','#fff',260,90],['star','свежая<br>обжарка',80,56,180,14,'#ffd02b','#1d1a17',0],['t','Фильтр<br>180',5,60,160,9,'#1f6b47','#fff',180,120],['o','без<br>очереди',34,72,140,-18,'#f2a9b8','#1d1a17',0],['p','Булка 160',56,75,200,-6,'#fff9ee','#1d1a17',160,84],['t','8:00<br>открыто',44,8,130,-7,'#1d1a17','#ffd02b',0,100]],m=document.querySelector('main');
+let sum=0,z=5,cart=[];
+K.forEach(([c,h,x,y,w,r,bg,fg,p,hh],n)=>{const e=document.createElement('div');e.className='k '+c;e.style.cssText=`left:${x}%;top:${y}%;width:${w}px;height:${hh||w}px;rotate:${r}deg;animation-delay:${n*90}ms`;e.innerHTML=`<i style="background:${bg};color:${fg}">${h}</i>`;
+if(innerWidth<700){const P=[[2,9],[58,13],[64,60],[3,65],[26,70],[52,70],[30,15]][n];e.style.left=P[0]+'%';e.style.top=P[1]+'%'}
+let sx,sy,ox,oy,mv;e.onpointerdown=v=>{e.setPointerCapture(v.pointerId);sx=v.clientX;sy=v.clientY;ox=e.offsetLeft;oy=e.offsetTop;mv=0;e.style.zIndex=++z};
+e.onpointermove=v=>{if(!e.hasPointerCapture(v.pointerId))return;mv+=Math.abs(v.movementX)+Math.abs(v.movementY);e.style.left=ox+v.clientX-sx+'px';e.style.top=oy+v.clientY-sy+'px'};
+e.onpointerup=()=>{if(mv<6&&p)add(e.textContent.replace(/[0-9]/g,'').replace('-','').trim(),p)};m.append(e)});
+
+</script></html>

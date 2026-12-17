@@ -1,0 +1,64 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>За буквами — демо кофейни</title><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&family=Manrope:wght@600;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}body{overflow-x:hidden}
+body{background:#a6d1b5;color:#10301f;font:600 15px/1.4 Manrope,sans-serif}
+main{height:100vh;min-height:660px;position:relative;overflow:hidden}
+.bg{position:absolute;inset:0;transition:filter .7s}svg{width:100%;height:100%;display:block}
+svg text{font-family:Rubik;font-weight:900}
+.ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:24px 40px;pointer-events:none}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header b{font-size:22px;font-weight:800;letter-spacing:.2em}
+nav{display:flex;gap:8px;pointer-events:auto}nav button{padding:11px 18px;border-radius:30px;border:2px solid currentColor;font-weight:800}nav .on{background:#10301f;border-color:#10301f;color:#fff}
+.price{font:900 40px Rubik}small{font-size:11px}
+@media(max-width:700px){.ui{padding:16px}header span{display:none}footer{flex-direction:column;align-items:flex-start}nav{flex-wrap:wrap}.price{font-size:30px}}
+
+html{scroll-behavior:smooth}
+section.s{padding:110px 56px;position:relative}
+section.s h2{margin-bottom:44px}
+.rv{opacity:0;transform:translateY(34px);transition:.7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+#cart{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:50;width:min(720px,calc(100% - 24px));display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-radius:18px;background:var(--cb);color:var(--cf);box-shadow:0 18px 50px #0007;font-weight:700;transition:transform .45s cubic-bezier(.3,1.4,.4,1),visibility .45s}
+#cart.off{transform:translateY(160%);visibility:hidden}
+#cart b{font-size:20px;margin-right:auto}#cart small{display:block;font-size:12px;opacity:.7;font-weight:500}
+#cart select{font:inherit;padding:10px;border-radius:10px;border:0;background:#fff;color:#111}
+#cart button{background:var(--ca);color:var(--cat);padding:12px 20px;border-radius:12px;font-weight:800}
+.end{padding:70px 56px 150px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.end h3{margin-bottom:8px}.end p{opacity:.8}
+@media(max-width:800px){section.s{padding:70px 18px}.end{grid-template-columns:1fr;padding:50px 18px 180px}}
+
+:root{--cb:#10301f;--cf:#f2f7ef;--ca:#d8f36a;--cat:#10301f}
+.ui header,.ui footer,.ui nav .on{color:var(--ink,#10301f)}.ui nav .on{color:#fff;background:var(--ink,#10301f);border-color:var(--ink,#10301f)}
+.take{display:block;width:max-content;pointer-events:auto;background:var(--ink,#10301f);color:#fff;padding:12px 26px;border-radius:30px;font-weight:800;margin:6px 0}
+h2{font:900 clamp(52px,10vw,150px)/.95 Rubik,sans-serif;text-transform:uppercase}
+.menu{background:#10301f;color:#cdeed9}
+.menu button{display:grid;grid-template-columns:1fr auto 60px;align-items:center;gap:20px;width:100%;text-align:left;padding:22px 0;border-top:2px solid #cdeed933;transition:.25s}
+.menu button b{font:900 clamp(26px,4.4vw,62px)/1 Rubik;text-transform:uppercase}.menu button b small{display:block;font:600 14px Manrope;text-transform:none;opacity:.65;margin-top:6px}
+.menu button em{font:900 26px Rubik;font-style:normal}.menu button i{font-style:normal;width:52px;height:52px;border-radius:50%;border:2px solid;display:grid;place-content:center;font-size:26px}
+.menu button:hover,.menu button.ok{background:#d8f36a;color:#10301f;padding-inline:18px}
+.steps{background:#f3b7c3;color:#4d1228;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.steps h2{grid-column:1/-1}
+.steps div{border-top:4px solid}.steps span{display:block;font:900 clamp(120px,19vw,280px)/1 Rubik}.steps h3{font:900 24px Rubik;text-transform:uppercase}
+.end{background:#10301f;color:#cdeed9}
+@media(max-width:800px){.steps{grid-template-columns:1fr}.menu button{grid-template-columns:1fr auto 44px;gap:10px}.menu button i{width:40px;height:40px}}
+</style>
+<main><div class="bg"><svg id="v"></svg></div><div class="ui"><header><b>ЗА БУКВАМИ</b><span>кофе по сезону · 8:00–20:00</span></header>
+<footer><nav></nav><div><div class="price"></div><button class="take">Взять ↓</button><small>Демо: кофейня вымышленная. Фото: Crawford Jolly / Unsplash</small></div></footer></div></main><section class="s menu"><h2 class="rv">Что налить</h2><button class="rv" data-add="Эспрессо" data-p="150"><b>Эспрессо<small>Короткий и яркий</small></b><em>150 ₽</em><i>+</i></button><button class="rv" data-add="Фильтр" data-p="180"><b>Фильтр<small>Большая чашка без спешки</small></b><em>180 ₽</em><i>+</i></button><button class="rv" data-add="Капучино" data-p="220"><b>Капучино<small>Плотная пенка, двойной эспрессо</small></b><em>220 ₽</em><i>+</i></button><button class="rv" data-add="Раф" data-p="260"><b>Раф<small>Сливки и ваниль</small></b><em>260 ₽</em><i>+</i></button><button class="rv" data-add="Матча латте" data-p="260"><b>Матча латте<small>Мягкая и травяная</small></b><em>260 ₽</em><i>+</i></button><button class="rv" data-add="Колд брю" data-p="240"><b>Колд брю<small>Настаивали всю ночь</small></b><em>240 ₽</em><i>+</i></button><button class="rv" data-add="Булка с корицей" data-p="160"><b>Булка с корицей<small>Из печи к открытию</small></b><em>160 ₽</em><i>+</i></button><button class="rv" data-add="Сырник" data-p="190"><b>Сырник<small>Со сметаной</small></b><em>190 ₽</em><i>+</i></button></section><section class="s steps"><h2 class="rv">Три шага</h2><div class="rv"><span>1</span><h3>Выберите</h3><p>Напиток и что-нибудь к нему</p></div><div class="rv"><span>2</span><h3>Назначьте время</h3><p>Через 10, 20 или 40 минут</p></div><div class="rv"><span>3</span><h3>Заберите</h3><p>Без очереди, уже горячее</p></div></section><footer class="end"><div><h3>За буквами</h3><p>Демо-страница: кофейня, цены и адрес вымышленные.</p></div><div><h3>Где и когда</h3><p>Улица Примерная, 1<br>Ежедневно 8:00–20:00</p></div><div><h3>Фото</h3><p>Crawford Jolly / Unsplash</p></div></footer><div id="cart" class="off" role="status"><b><span id="cs"></span><small id="cl"></small></b><select aria-label="Когда заберёте"><option>через 10 минут</option><option>через 20 минут</option><option>через 40 минут</option></select><button id="cx" aria-label="Очистить заказ">✕</button><button id="co">Заказать</button></div>
+<script>
+const items=[];function add(n,p){items.push([n,p]);paint()}
+function paint(){const c=document.getElementById('cart');c.classList.toggle('off',!items.length);document.getElementById('cs').textContent=items.reduce((a,i)=>a+i[1],0)+' ₽';document.getElementById('cl').textContent=items.map(i=>i[0]).join(', ').slice(-70);document.getElementById('co').textContent='Заказать'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){add(b.dataset.add,+b.dataset.p);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),600)}});
+document.getElementById('cx').onclick=()=>{items.length=0;paint()};
+document.getElementById('co').onclick=e=>e.target.textContent='Это демо: не отправлено';
+const io=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&x.target.classList.add('in')));document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+<script>
+const S=[['Фильтр','КОФЕ',0,180,'#10301f'],['Матча','МАТЧА',-35,260,'#27360d'],['Лаванда','ЛАВАНДА',110,270,'#2a1c55'],['Малина','МАЛИНА',-160,250,'#4d1228']],v=document.getElementById('v'),nav=document.querySelector('nav');
+let cur=0;
+function draw(){const m=innerWidth<700,W=m?390:1440,H=m?844:900,w=m?620:1200,x=m?-22:300,y=m?215:9,word=S[cur][1];
+const rows=m?[200,310,420,530]:[395,690],fs=m?120:300;
+const t=rows.map((r,i)=>`<text x="${i%2?W-(m?12:24):(m?12:24)}" y="${r}" text-anchor="${i%2?'end':'start'}" font-size="${fs}" textLength="${W-(m?24:48)}" lengthAdjust="spacingAndGlyphs">${word}</text>`).join('');
+const img=`x="${x}" y="${y}" width="${w}" height="${w*4/3}" href="../mug.jpg"`;
+v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.setAttribute('preserveAspectRatio','xMidYMid slice');
+v.innerHTML=`<defs><radialGradient id="f"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="m" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#f)"/></mask>
+<clipPath id="c"><ellipse transform="translate(${x} ${y}) scale(${w/1920})" cx="671" cy="737" rx="311" ry="320"/><path transform="translate(${x} ${y}) scale(${w/1920})" d="M382 874C300 910 200 960 214 1010C225 1060 260 1085 301 1076C360 1062 440 1030 510 990L450 880Z"/><path transform="translate(${x} ${y}) scale(${w/1920})" d="M520 990L648 1085Q720 1122 795 1092L920 975L960 850Z"/></clipPath></defs>
+<g style="filter:hue-rotate(${S[cur][2]}deg)"><rect width="${W}" height="${H}" fill="#a6d1b5"/><image ${img} mask="url(#m)"/></g><g fill="${S[cur][4]}" style="mix-blend-mode:multiply">${t}</g><image ${img} clip-path="url(#c)"/>`;
+document.body.style.setProperty('--ink',S[cur][4]);document.querySelector('.price').textContent=S[cur][0]+' · '+S[cur][3]+' ₽';
+nav.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i==cur))}
+nav.innerHTML=S.map(s=>`<button>${s[0]}</button>`).join('');nav.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cur=i;draw()});draw();document.querySelector('.take').onclick=()=>add(S[cur][0],S[cur][3]);let lw=innerWidth;onresize=()=>{if(innerWidth!==lw){lw=innerWidth;draw()}};document.fonts.ready.then(draw)
+</script></html>
